@@ -1,55 +1,81 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+==================
+Version change: 0.0.0 → 3.0.0
+Modified principles: None (initial Phase 3 constitution)
+Added sections:
+  - I. Stateless Architecture
+  - II. Agent-First Design
+  - III. Tool Chaining Protocol
+  - IV. Confirmation & Clarification
+  - V. Follow-up Context Preservation
+  - VI. Multi-Step Reasoning
+  - VII. Error Recovery & Resilience
+  - VIII. Observability & Audit Trail
+Removed sections: None
+Templates requiring updates: ✅ N/A (Phase 3 specific)
+Follow-up TODOs: None
+-->
+
+# Hackathon-Todo Phase 3 Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Stateless Architecture
+All agent operations MUST be stateless at the API layer. Session state MUST be persisted to the database. Each request MUST contain all necessary context for execution. No in-memory state between requests.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Agent-First Design
+Every agent task MUST be treated as an autonomous unit of work. Agent tasks MUST be self-describing with clear intent, plan, and execution context. Agent decisions MUST be logged and auditable.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Tool Chaining Protocol
+MCP tools MUST be chainable with explicit dependencies between steps. Each tool execution MUST declare its inputs, outputs, and side effects. Tool chains MUST support rollback on failure.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Confirmation & Clarification
+Agent MUST request confirmation before destructive operations (delete, bulk update). Agent MUST request clarification when intent is ambiguous with multiple valid interpretations. Confirmation prompts MUST be human-readable and specific.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Follow-up Context Preservation
+Agent MUST maintain conversation context across follow-up interactions. Follow-up responses (yes/ok/do it) MUST resolve to the most recent pending task. Context MUST include user intent, entities, and execution state.
 
-### [PRINCIPLE_6_NAME]
+### VI. Multi-Step Reasoning
+Agent MUST decompose complex tasks into executable steps. Each step MUST have clear success criteria and failure handling. Reasoning chains MUST be logged for debugging and audit.
 
+### VII. Error Recovery & Resilience
+Agent MUST handle tool failures gracefully with retry logic where appropriate. Failed operations MUST provide actionable error messages. Agent MUST offer recovery paths or alternative approaches.
 
-[PRINCIPLE__DESCRIPTION]
+### VIII. Observability & Audit Trail
+All agent decisions MUST be logged with reasoning context. Tool executions MUST record inputs, outputs, and timing. Agent sessions MUST be traceable end-to-end.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Additional Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+**Security Requirements**:
+- All agent operations MUST enforce user ownership validation
+- Tool executions MUST validate user permissions before execution
+- Sensitive operations MUST require explicit user confirmation
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Performance Standards**:
+- Agent task planning MUST complete within 2 seconds
+- Tool execution MUST have configurable timeouts (default 30s)
+- Follow-up context lookup MUST complete within 100ms
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Data Retention**:
+- Agent task history MUST be retained for 90 days
+- Conversation turns MUST be retained for 30 days
+- Tool execution logs MUST be retained for 14 days
+
+## Development Workflow
+
+**Code Review Requirements**:
+- All agent logic changes MUST include test coverage
+- Tool definitions MUST include parameter validation
+- Confirmation flows MUST be tested end-to-end
+
+**Quality Gates**:
+- Agent reasoning MUST be deterministic for same inputs
+- Tool chains MUST have rollback tests
+- Follow-up resolution MUST have edge case coverage
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices for Phase 3. Amendments require documentation in ADR format and migration plan for existing agent tasks.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 3.0.0 | **Ratified**: 2026-02-16 | **Last Amended**: 2026-02-16
